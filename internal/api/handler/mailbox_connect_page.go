@@ -7,6 +7,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/warmbly/warmbly/internal/app/mailboxconnect"
+	"github.com/warmbly/warmbly/internal/config"
 	"github.com/warmbly/warmbly/internal/errx"
 	"github.com/warmbly/warmbly/internal/models"
 	"github.com/warmbly/warmbly/internal/pkg/crypt"
@@ -82,6 +83,16 @@ func (h *Handler) MailboxConnectLinkPage(c *gin.Context) {
 		}
 	}
 	setConnectCookie(c, binding, 20*60)
+	// The operator's own product opened this link for the person it connects, so it starts the sign-in at once.
+	if config.ConnectLinkDirect() {
+		to, xerr := h.MailboxConnectService.Continue(c.Request.Context(), token, binding)
+		if xerr != nil {
+			renderConnectNotice(c, "Sign-in not started", xerr)
+			return
+		}
+		c.Redirect(http.StatusSeeOther, to)
+		return
+	}
 	data := struct{ Provider, Workspace, Email, App, ContinueURL, Token string }{
 		Provider:    brokerProviderName(view.Provider),
 		Workspace:   displayname.DisplayableOr(view.Workspace, "A Warmbly workspace"),

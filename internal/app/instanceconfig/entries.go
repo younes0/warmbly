@@ -963,6 +963,12 @@ var table = []Entry{
 		Resolve: func(*Runtime) string { return yesNo(config.GoogleOAuthConnect()) },
 	},
 	{
+		Key: "BOX_CONNECT_LINK_DIRECT", Group: GroupWorkers, RuntimeChangeable: ChangeBootOnly,
+		Effect:     "true sends a mailbox connect link straight to the Google or Microsoft sign-in, without the confirmation page. For an instance whose own product opens each link for the person it connects.",
+		DocsAnchor: docsWorkers,
+		Resolve:    func(*Runtime) string { return yesNo(config.ConnectLinkDirect()) },
+	},
+	{
 		Key: "BOX_OUTLOOK_CLIENT_ID", Group: GroupWorkers, RuntimeChangeable: ChangeBootOnly,
 		Effect:     "Your Microsoft 365 OAuth client for connecting Outlook mailboxes.",
 		DocsAnchor: docsWorkers,

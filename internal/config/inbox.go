@@ -30,6 +30,12 @@ func GoogleOAuthConnect() bool {
 	return err == nil && b
 }
 
+// ConnectLinkDirect reports whether a mailbox connect link opens the provider's sign-in without the confirmation page first.
+func ConnectLinkDirect() bool {
+	b, err := strconv.ParseBool(strings.TrimSpace(os.Getenv("BOX_CONNECT_LINK_DIRECT")))
+	return err == nil && b
+}
+
 // GoogleOAuthAppName is the Google client's app name as its consent screen shows it, which an inbox vendor checks.
 func GoogleOAuthAppName() string {
 	if v := strings.TrimSpace(os.Getenv("BOX_GOOGLE_APP_NAME")); v != "" {

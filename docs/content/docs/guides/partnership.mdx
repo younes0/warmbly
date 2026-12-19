@@ -133,6 +133,7 @@ The answer carries `url`. It is returned only here, so store or send it straight
 
 - A link connects one mailbox, once. A refused attempt (a cancelled consent, the wrong address, a permission left unticked) keeps the link usable until it expires, and records why in `error_code`.
 - The sign-in completes only in the browser that pressed **Continue**.
+- On a self-hosted instance whose own product opens each link for the person it connects, `BOX_CONNECT_LINK_DIRECT=true` skips that page and the link opens the Google or Microsoft sign-in directly, still bound to the browser that opened it. Leave it off when links go to someone else: the page is what tells them who is asking.
 - Read a link with `GET /emails/connect/links/:id`, list them with `GET /emails/connect/links` (newest first, `limit` and `cursor`), and end one that has not connected yet with `DELETE /emails/connect/links/:id`. `status` is `pending`, `connecting`, `connected`, `failed`, `revoked` or `expired`.
 - The [`email_account.connected`](./webhooks.mdx) webhook fires when the mailbox is connected, so you do not need to poll.
 - The link acts for the member whose key created it. If that member can no longer manage mailboxes when the link is opened, it is refused.
